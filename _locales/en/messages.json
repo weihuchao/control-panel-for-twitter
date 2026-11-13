@@ -116,6 +116,9 @@
   "fastBlock": {
     "message": "Fast blocking (skips confirm dialog)"
   },
+  "fastUnfollow": {
+    "message": "Fast unfollowing (skips confirm dialog)"
+  },
   "features": {
     "message": "Features"
   },

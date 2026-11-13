@@ -113,6 +113,9 @@
   "fastBlock": {
     "message": "Blocco rapido (salta la conferma)"
   },
+  "fastUnfollow": {
+    "message": "Unfollow rapido (salta la finestra di conferma)"
+  },
   "features": {
     "message": "Funzionalità"
   },

@@ -113,6 +113,9 @@
   "fastBlock": {
     "message": "Blocage rapide (ignore la boîte de dialogue de confirmation)"
   },
+  "fastUnfollow": {
+    "message": "Désabonnement rapide (ignore la boîte de dialogue de confirmation)"
+  },
   "features": {
     "message": "Fonctionnalités"
   },

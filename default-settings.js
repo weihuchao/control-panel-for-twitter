@@ -20,6 +20,7 @@ export const DEFAULT_SETTINGS = {
   dontUseChirpFont: false,
   dropdownMenuFontWeight: true,
   fastBlock: true,
+  fastUnfollow: false,
   hideAdsNav: true,
   hideAiTweets: false,
   hideBookmarkButton: false,

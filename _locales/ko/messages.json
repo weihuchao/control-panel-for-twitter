@@ -113,6 +113,9 @@
   "fastBlock": {
     "message": "빠른 차단 (확인 대화상자 생략)"
   },
+  "fastUnfollow": {
+    "message": "빠른 언팔로우 (확인 대화상자 생략)"
+  },
   "features": {
     "message": "기능"
   },

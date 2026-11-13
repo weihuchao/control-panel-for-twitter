@@ -7,6 +7,7 @@
     "enableCustomCss": true,
     "customCss": "header nav a[href=\"/following\"] {\n  display: none;\n}",
     "fastBlock": true,
+    "fastUnfollow": true,
     "fullWidthContent": true,
     "hideAdsNav": true,
     "hideBusinessNav": true,

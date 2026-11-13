@@ -113,6 +113,9 @@
   "fastBlock": {
     "message": "即ブロック（確認画面をスキップする）"
   },
+  "fastUnfollow": {
+    "message": "高速フォロー解除（確認ダイアログを省略）"
+  },
   "features": {
     "message": "機能"
   },

@@ -113,6 +113,9 @@
   "fastBlock": {
     "message": "Bloqueo rápido (no muestra menú de confirmación)"
   },
+  "fastUnfollow": {
+    "message": "Dejar de seguir rápidamente (omite el diálogo de confirmación)"
+  },
   "features": {
     "message": "Características"
   },

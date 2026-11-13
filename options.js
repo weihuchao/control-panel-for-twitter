@@ -101,6 +101,7 @@ for (const translationId of [
   'export',
   'exportSettings',
   'fastBlock',
+  'fastUnfollow',
   'features',
   'featuresDisabledInfo',
   'fullWidthContent',

@@ -42,6 +42,7 @@ export const currentSettingsSchema = {
   dontUseChirpFont: boolean(),
   dropdownMenuFontWeight: boolean(),
   fastBlock: boolean(),
+  fastUnfollow: boolean(),
   hideAdsNav: boolean(),
   hideAiTweets: boolean(),
   hideBookmarkButton: boolean(),

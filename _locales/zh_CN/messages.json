@@ -113,6 +113,9 @@
   "fastBlock": {
     "message": "快速屏蔽(跳过确认对话框)"
   },
+  "fastUnfollow": {
+    "message": "快速取关(跳过确认对话框)"
+  },
   "features": {
     "message": "特征"
   },

@@ -24,6 +24,7 @@ const DEFAULT_SETTINGS = {
   dontUseChirpFont: false,
   dropdownMenuFontWeight: true,
   fastBlock: true,
+  fastUnfollow: false,
   hideAdsNav: true,
   hideAiTweets: false,
   hideBookmarkButton: false,
@@ -3520,6 +3521,7 @@ function setupConfig({main, onSettingsChanged, onDisabled, onDebugChanged}) {
     if (initial) {
       main()
       configureVideos()
+      configureFastUnfollow()
       return
     }
 
@@ -3528,6 +3530,7 @@ function setupConfig({main, onSettingsChanged, onDisabled, onDebugChanged}) {
       if (enabled) {
         main({processImmediately: true})
         configureVideos()
+        configureFastUnfollow()
       } else {
         onDisabled?.()
         disconnectObservers(modalObservers, 'modal')
@@ -3538,6 +3541,9 @@ function setupConfig({main, onSettingsChanged, onDisabled, onDebugChanged}) {
       onSettingsChanged?.(changedSettings)
       if ([...changedSettings].some(key => VIDEO_SETTING_KEYS.includes(key))) {
         configureVideos()
+      }
+      if (changedSettings.has('fastUnfollow')) {
+        configureFastUnfollow()
       }
     }
     // Startup and teardown already apply the current debug state
@@ -3652,6 +3658,67 @@ function configureVideos() {
   observeVideos()
 }
 //#endregion
+
+/**
+ * Confirm an unfollow without showing the confirmation dialog, in the same way
+ * as fastBlock does for blocking.
+ */
+function configureFastUnfollow() {
+  let name = 'fast unfollow clicks'
+  if (!enabled || !settings.fastUnfollow) {
+    globalObservers.get(name)?.disconnect()
+    return
+  }
+  if (globalObservers.has(name)) return
+  let attempt = null
+  function cancel() {
+    attempt = null
+    pageObservers.get('getElement: unfollow confirmation')?.disconnect()
+  }
+  function normalized(text) {
+    return text.toLowerCase().replace(/[\p{P}\p{Cf}\s]/gu, '')
+  }
+  /** The action part of the localised "Unfollow @user" label */
+  function unfollowAction() {
+    return normalized(formatString('UNFOLLOW_USER', 'screenName', ''))
+  }
+  function onClick(event) {
+    cancel()
+    if (!enabled || !settings.fastUnfollow || event.button != 0) return
+    let $trigger = event.target?.closest?.(
+      '[data-testid="unfollow"], [data-slot="xds-menu-item"], button, [role="button"]',
+    )
+    if (!$trigger) return
+    let text = $trigger.textContent?.trim() || ''
+    let username = /@[a-zA-Z\d_]{1,20}\b/.exec(text)?.[0]
+    if (!username) return
+    // Only act on the unfollow action, so that other confirmations are left alone
+    if (normalized(text.replace(username, '')) != unfollowAction()) return
+    let token = attempt = {}
+    getElement(
+      '[data-testid="confirmationSheetConfirm"], body > [data-base-ui-portal] > [role="dialog"][data-slot="xds-modal-surface"] [data-slot="xds-modal-footer-actions"] > button[data-slot="xds-button"].bg-btn-destructive',
+      { name: 'unfollow confirmation', observers: pageObservers },
+    ).then($button => {
+      if (!$button || attempt != token || !enabled || !settings.fastUnfollow || !$button.isConnected) return
+      attempt = null
+      let $dialog = $button.closest('[role="dialog"]')
+      let heading = $dialog?.querySelector('h2')?.textContent || ''
+      // If the dialog names an account, it has to be the one being unfollowed
+      let accounts = heading.match(/@[a-zA-Z\d_]{1,20}\b/g) || []
+      if (accounts.length > 0 && !accounts.some(account => account.toLowerCase() == username.toLowerCase())) {
+        return
+      }
+      log('fastUnfollow: confirming unfollow', {username})
+      $button.click()
+    })
+  }
+  document.addEventListener('click', onClick, true)
+  globalObservers.set(name, {name, disconnect() {
+    cancel()
+    document.removeEventListener('click', onClick, true)
+    globalObservers.delete(name)
+  }})
+}
 
 //#region rweb
 const rweb = function() {
