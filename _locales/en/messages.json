@@ -341,8 +341,14 @@
   "import": {
     "message": "Import"
   },
+  "importFromText": {
+    "message": "Import"
+  },
   "importSettings": {
     "message": "Import settings"
+  },
+  "importSettingsFromText": {
+    "message": "Import settings from text"
   },
   "invalidJsonFile": {
     "message": "Invalid JSON file: $ERROR$",

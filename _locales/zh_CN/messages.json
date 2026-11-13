@@ -338,8 +338,14 @@
   "import": {
     "message": "导入"
   },
+  "importFromText": {
+    "message": "导入"
+  },
   "importSettings": {
     "message": "导入设置"
+  },
+  "importSettingsFromText": {
+    "message": "从文本导入设置"
   },
   "invalidJsonFile": {
     "message": "无效的JSON文件: $ERROR$",

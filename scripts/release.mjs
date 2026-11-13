@@ -27,6 +27,11 @@ Usage:
 const currentVersion = JSON.parse(fs.readFileSync(manifestPaths[0], { encoding: 'utf8' })).version
 const nextVersion = semver.inc(currentVersion, releaseType)
 
+const versionPath = './version.json'
+const versionJson = JSON.parse(fs.readFileSync(versionPath, { encoding: 'utf8' }))
+versionJson.official = nextVersion
+fs.writeFileSync(versionPath, JSON.stringify(versionJson, null, 2) + '\n', { encoding: 'utf8' })
+
 for (const manifestPath of manifestPaths) {
   fs.writeFileSync(
     manifestPath,

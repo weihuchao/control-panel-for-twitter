@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import { clean, copy, getEdition } from './lib.mjs'
+import { fullVersion } from './version.mjs'
 
 const edition = getEdition()
 const preview = process.argv.includes('--preview')
@@ -19,8 +20,6 @@ if (process.argv[2]) {
 
 for (const manifestVersion of manifestVersions) {
   console.log(`\nBuilding MV${manifestVersion} version`)
-  const manifestFile = `manifest${edition == 'v4' ? '.v4' : ''}.mv${manifestVersion}.json`
-  const manifestData = JSON.parse(fs.readFileSync(manifestFile, 'utf8'))
   copy(manifestVersion, { edition })
   if (preview) {
     const manifest = JSON.parse(fs.readFileSync('./manifest.json', 'utf8'))
@@ -33,7 +32,7 @@ for (const manifestVersion of manifestVersions) {
   const suffix = preview
     ? `preview-${manifestVersion == 2 ? 'firefox' : 'chromium'}.mv${manifestVersion}`
     : `mv${manifestVersion}`
-  const filename = `control_panel_for_twitter-${manifestData.version}.${suffix}.zip`
+  const filename = `control_panel_for_twitter-${fullVersion}.${suffix}.zip`
   execFileSync('web-ext', ['build', '--filename', filename], { stdio: 'inherit' })
   console.log('Built:', path.resolve('./web-ext-artifacts', filename))
   clean()

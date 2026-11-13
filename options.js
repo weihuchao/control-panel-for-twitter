@@ -2,7 +2,7 @@ import './options-components.js'
 
 import { DEFAULT_SETTINGS } from './default-settings.js'
 import { isObject } from './ext-shared.js'
-import { createSettingsExport, validateSettingsExport } from './schemas.js'
+import { createSettingsExport, SETTINGS_SCHEMA_VERSION, validateSettingsExport } from './schemas.js'
 import {
   get,
   OPEN_APP_MESSAGE,
@@ -13,8 +13,9 @@ import {
 } from './settings.js'
 
 const $body = document.body
-$body.classList.toggle('v5', Number(chrome.runtime.getManifest().version.split('.')[0]) >= 5)
-document.getElementById('version').textContent = `v${chrome.runtime.getManifest().version}`
+const manifest = chrome.runtime.getManifest()
+$body.classList.toggle('v5', Number(manifest.version.split('.')[0]) >= 5)
+document.getElementById('version').textContent = `v${manifest.version_name || manifest.version}`
 const isBrowserAction = $body.classList.contains('browserAction')
 
 //#region Theme hooks
@@ -162,7 +163,9 @@ for (const translationId of [
   'hideWhatsHappening',
   'homeTimelineOptions',
   'import',
+  'importFromText',
   'importSettings',
+  'importSettingsFromText',
   'lightModeTheme',
   'mutableQuoteTweets',
   'mutedWords',
@@ -343,6 +346,11 @@ const $hideQuotesFromDetails = /** @type {HTMLDetailsElement} */ (
   document.querySelector('details#hideQuotesFromDetails')
 )
 const $importMessages = /** @type {HTMLElement} */ (document.querySelector('#importMessages'))
+const $importFromTextButton = document.querySelector('button#importFromText')
+const $importFromTextArea = /** @type {HTMLTextAreaElement} */ (
+  document.querySelector('#importFromTextArea')
+)
+const $importFromTextMessages = document.querySelector('#importFromTextMessages')
 const $importSettingsButton = document.querySelector('button#import')
 const $mutedQuotes = /** @type {HTMLDivElement} */ (document.querySelector('#mutedQuotes'))
 const $mutedQuotesCount = /** @type {HTMLElement} */ (document.querySelector('#mutedQuotesCount'))
@@ -831,7 +839,7 @@ function applyConfig() {
 }
 
 async function exportSettings() {
-  const version = chrome.runtime.getManifest().version
+  const version = manifest.version_name || manifest.version
   const json = JSON.stringify(createSettingsExport(sortKeys(config.settings), version), null, 2)
   const filename = `control-panel-for-twitter-v${version}-settings.json`
   const blob = new Blob([json], { type: 'application/json' })
@@ -856,6 +864,59 @@ async function exportSettings() {
 }
 
 let clearImportMessagesTimeout = null
+
+/**
+ * Validate settings JSON, accepting either a full settings export or a plain
+ * object of settings to merge into the current settings.
+ * @param {string} json
+ * @returns {{ messages: string[], settings: Record<string, unknown> | null }}
+ */
+function validateSettingsText(json) {
+  let input
+  try {
+    input = JSON.parse(json)
+  } catch (error) {
+    return { messages: [chrome.i18n.getMessage('invalidJsonFile', error.message)], settings: null }
+  }
+
+  // Accept a plain settings object as well as a full export
+  if (isObject(input) && !isObject(input.settings)) {
+    input = { schemaVersion: SETTINGS_SCHEMA_VERSION, settings: input }
+  }
+
+  const { settings, invalid, unknown, error, warning } = validateSettingsExport(input)
+  if (error) {
+    return { messages: [chrome.i18n.getMessage(error)], settings: null }
+  }
+
+  return {
+    messages: [
+      warning && chrome.i18n.getMessage(warning),
+      invalid.length > 0 && chrome.i18n.getMessage('invalidSettings', invalid.join(', ')),
+      unknown.length > 0 && chrome.i18n.getMessage('unknownSettings', unknown.join(', ')),
+    ].filter(Boolean),
+    settings: Object.keys(settings).length > 0 ? settings : null,
+  }
+}
+
+async function importSettingsFromText() {
+  const { settings, messages } = validateSettingsText($importFromTextArea.value)
+  if (settings != null) {
+    await setSettings(settings)
+  }
+  $importFromTextMessages.replaceChildren(
+    h(
+      'span',
+      { class: 'whitespace-pre-line' },
+      h(
+        'span',
+        { class: ['font-bold', settings != null ? 'text-success' : 'text-error'] },
+        chrome.i18n.getMessage(settings != null ? 'settingsImported' : 'settingsNotImported'),
+      ),
+      messages.length > 0 && ['\n\n', h('span', { class: 'text-error' }, messages.join('\n\n'))],
+    ),
+  )
+}
 
 async function importSettings() {
   if (clearImportMessagesTimeout) {
@@ -1475,6 +1536,7 @@ async function main() {
     })
   })
   $fileInput.addEventListener('change', importSettings)
+  $importFromTextButton.addEventListener('click', importSettingsFromText)
   $form.addEventListener('change', onFormChanged)
   $importSettingsButton.addEventListener('click', () => {
     $importMessages.replaceChildren()

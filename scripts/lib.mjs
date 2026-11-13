@@ -1,6 +1,8 @@
 import fs from 'node:fs'
 import { parseArgs } from 'node:util'
 
+import { applyVersion } from './version.mjs'
+
 export function createBrowserAction() {
   const options = fs.readFileSync('./options.html', 'utf8')
   fs.writeFileSync(
@@ -69,6 +71,13 @@ export function copy(manifestVersion, options = {}) {
       }
     }
     console.log(`copied ${file.name} → ${copyTo}`)
+  }
+
+  // Add the current version to the copied manifest
+  if (!dryRun && fs.existsSync('./manifest.json')) {
+    const manifest = JSON.parse(fs.readFileSync('./manifest.json', 'utf8'))
+    applyVersion(manifest)
+    fs.writeFileSync('./manifest.json', JSON.stringify(manifest, null, 2) + '\n')
   }
 }
 
