@@ -17,6 +17,7 @@
     "hideForYouTimeline": false,
     "hideGrok": true,
     "hideNotifications": "hide",
-    "hidePremiumUpsells": true
+    "hidePremiumUpsells": true,
+    "hideTweetReplyBox": true
   }
 }

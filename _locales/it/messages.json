@@ -311,6 +311,9 @@
   "hideTimelineTweetBox": {
     "message": "Nascondi il compositore tweet nella timeline"
   },
+  "hideTweetReplyBox": {
+    "message": "Nascondi la casella di risposta nei tweet"
+  },
   "hideTodaysNews": {
     "message": "Nascondi le Notizie del giorno"
   },

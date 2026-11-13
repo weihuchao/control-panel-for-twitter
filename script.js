@@ -114,6 +114,7 @@ const DEFAULT_SETTINGS = {
   hideSuggestedFollows: false,
   hideTimelineTweetBox: false,
   hideTodaysNews: false,
+  hideTweetReplyBox: false,
   hideWhatsHappening: false,
   navBaseFontSize: true,
   navDensity: 'default',
@@ -3701,7 +3702,7 @@ const HIGH_CONTRAST_DARK_PALETTES = new Map([
 ])
 const THEME_BLUE = THEME_PALETTES.get('blue500').primary
 // <body> pseudo-selector for pages the full-width content feature works on
-const FULL_WIDTH_BODY_PSEUDO = ':is(.Community, .List, .HomeTimeline)'
+const FULL_WIDTH_BODY_PSEUDO = ':is(.Community, .List, .HomeTimeline, .Tweet)'
 // The Communities nav item takes you to /yourusername/communities
 const URL_COMMUNITIES_RE = /^\/[a-zA-Z\d_]{1,20}\/communities(?:\/explore)?\/?$/
 const URL_COMMUNITY_RE = /^\/i\/communities\/\d+(?:\/about)?\/?$/
@@ -5753,6 +5754,14 @@ const configureCss = (() => {
       }
       if (settings.hideTimelineTweetBox) {
         hideCssSelectors.push(`body.HomeTimeline ${Selectors.PRIMARY_COLUMN} .TweetBox`)
+      }
+      if (settings.hideTweetReplyBox) {
+        hideCssSelectors.push(
+          // Reply composer in an individual tweet's page
+          `body.Tweet ${Selectors.PRIMARY_COLUMN} [data-testid^="tweetTextarea"]`,
+          // Reply composer in the rewritten UI
+          `body.Tweet ${Selectors.PRIMARY_COLUMN} [data-media-upload-dropzone]`,
+        )
       }
       if (settings.disableHomeTimeline) {
         hideCssSelectors.push(`${Selectors.PRIMARY_NAV_DESKTOP} a[href="/home"]`)

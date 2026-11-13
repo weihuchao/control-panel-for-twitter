@@ -311,6 +311,9 @@
   "hideTimelineTweetBox": {
     "message": "타임라인 트윗 상자 숨기기"
   },
+  "hideTweetReplyBox": {
+    "message": "트윗의 답란 숨기기"
+  },
   "hideTodaysNews": {
     "message": "오늘의 뉴스 숨기기"
   },

@@ -172,6 +172,7 @@ export type UserSettings = {
   hideSidebarContent: boolean
   hideSuggestedFollows: boolean
   hideTimelineTweetBox: boolean
+  hideTweetReplyBox: boolean
   hideTodaysNews: boolean
   hideWhatsHappening: boolean
   navBaseFontSize: boolean

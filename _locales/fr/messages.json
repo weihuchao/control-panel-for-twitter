@@ -311,6 +311,9 @@
   "hideTimelineTweetBox": {
     "message": "Masquer la zone de tweet dans le fil"
   },
+  "hideTweetReplyBox": {
+    "message": "Masquer la zone de réponse dans les tweets"
+  },
   "hideTodaysNews": {
     "message": "Masquer les Actualités du jour"
   },

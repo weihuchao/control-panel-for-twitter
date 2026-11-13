@@ -311,6 +311,9 @@
   "hideTimelineTweetBox": {
     "message": "Ocultar cuadro de tweet en el timeline"
   },
+  "hideTweetReplyBox": {
+    "message": "Ocultar cuadro de respuesta en los tweets"
+  },
   "hideTodaysNews": {
     "message": "Ocultar Noticias del día"
   },

@@ -110,6 +110,7 @@ export const DEFAULT_SETTINGS = {
   hideSuggestedFollows: false,
   hideTimelineTweetBox: false,
   hideTodaysNews: false,
+  hideTweetReplyBox: false,
   hideWhatsHappening: false,
   navBaseFontSize: true,
   navDensity: 'default',

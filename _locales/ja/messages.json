@@ -311,6 +311,9 @@
   "hideTimelineTweetBox": {
     "message": "タイムラインのツイートボックスを非表示"
   },
+  "hideTweetReplyBox": {
+    "message": "ツイート内の返信欄を非表示"
+  },
   "hideTodaysNews": {
     "message": "「本日のニュース」を非表示"
   },

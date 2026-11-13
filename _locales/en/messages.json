@@ -314,6 +314,9 @@
   "hideTimelineTweetBox": {
     "message": "Hide Tweet box in timeline"
   },
+  "hideTweetReplyBox": {
+    "message": "Hide reply box in tweets"
+  },
   "hideTodaysNews": {
     "message": "Hide Today's News"
   },

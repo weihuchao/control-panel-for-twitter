@@ -25,5 +25,7 @@
 | 隐藏发帖按钮 | `hideComposeTweet` |
 | 三列改两列，右栏连搜索框一起不要 | `fullWidthContent` |
 | 屏蔽时跳过确认对话框 | `fastBlock` |
+| 读推文时也是宽屏 | `fullWidthContent`，上游原本只对时间线页生效，我们在代码里把推文详情页也纳入了 |
+| 隐藏「发布你的回复」 | `hideTweetReplyBox`，上游没有对应开关，我们新增的 |
 
 广告帖（Promoted / Paid partnership）的过滤是上游默认行为，脚本会给这类推文加上 `HiddenAd` 类并无条件隐藏，所以配置里没有对应项。

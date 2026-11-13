@@ -311,6 +311,9 @@
   "hideTimelineTweetBox": {
     "message": "隐藏时间线推文框"
   },
+  "hideTweetReplyBox": {
+    "message": "隐藏推文回复框"
+  },
   "hideTodaysNews": {
     "message": "隐藏今日新闻"
   },

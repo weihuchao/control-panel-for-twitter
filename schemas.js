@@ -132,6 +132,7 @@ export const currentSettingsSchema = {
   hideSuggestedFollows: boolean(),
   hideTimelineTweetBox: boolean(),
   hideTodaysNews: boolean(),
+  hideTweetReplyBox: boolean(),
   hideWhatsHappening: boolean(),
   navBaseFontSize: boolean(),
   navDensity: oneOf(['default', 'comfortable', 'compact']),

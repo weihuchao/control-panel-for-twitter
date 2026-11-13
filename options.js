@@ -155,6 +155,7 @@ for (const translationId of [
   'hideSuggestedContentTimeline',
   'hideSuggestedFollows',
   'hideTimelineTweetBox',
+  'hideTweetReplyBox',
   'hideTodaysNews',
   'hideUnavailableQuoteTweets',
   'hideVerifiedTabs',
