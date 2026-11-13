@@ -5932,9 +5932,9 @@ const configureCss = (() => {
       if (settings.hideTweetReplyBox) {
         hideCssSelectors.push(
           // Reply composer in an individual tweet's page
-          `body.Tweet ${Selectors.PRIMARY_COLUMN} [data-testid^="tweetTextarea"]`,
+          `body.Tweet [data-testid^="tweetTextarea"]`,
           // Reply composer in the rewritten UI
-          `body.Tweet ${Selectors.PRIMARY_COLUMN} [data-media-upload-dropzone]`,
+          `body.Tweet [data-media-upload-dropzone]`,
         )
       }
       if (settings.disableHomeTimeline) {
