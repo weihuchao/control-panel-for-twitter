@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "version": "4.99.0-seamless-v0.0",
+  "settings": {
+    "defaultFollowingToRecent": false,
+    "defaultToFollowing": false,
+    "enableCustomCss": true,
+    "customCss": "header nav a[href=\"/following\"] {\n  display: none;\n}",
+    "fastBlock": true,
+    "fullWidthContent": true,
+    "hideAdsNav": true,
+    "hideBusinessNav": true,
+    "hideCalls": true,
+    "hideChatNav": true,
+    "hideComposeTweet": true,
+    "hideCreatorStudioNav": true,
+    "hideForYouTimeline": false,
+    "hideGrok": true,
+    "hideNotifications": "hide",
+    "hidePremiumUpsells": true
+  }
+}
