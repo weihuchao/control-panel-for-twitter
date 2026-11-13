@@ -171,6 +171,7 @@ for (const translationId of [
   'mutableQuoteTweets',
   'mutedWords',
   'mutedWordsInfo',
+  'muteVideos',
   'navBaseFontSize',
   'navDensity',
   'needMoreRoom',
@@ -181,6 +182,7 @@ for (const translationId of [
   'premiumBlueChecksOption_replace',
   'preventNextVideoAutoplay',
   'preventNextVideoAutoplayInfo',
+  'preventVideoAutoplay',
   'quoteTweets',
   'reduceEngagementOptions',
   'reducedInteractionMode',
@@ -210,6 +212,7 @@ for (const translationId of [
   'tweetsAndRepliesOptions',
   'unblurSensitiveContent',
   'uninvertFollowButtons',
+  'videoPlaybackRate',
   'xFeaturesOptions',
 ]) {
   const $el = document.getElementById(translationId)

@@ -136,8 +136,10 @@ export type UserSettings = {
   hideViews: boolean
   lightModeTheme: 'light' | 'catppuccinLatte' | 'solarizedLight' | 'gruvboxLight'
   mutableQuoteTweets: boolean
+  muteVideos: boolean
   mutedQuotes: QuotedTweet[]
   premiumBlueChecks: 'ignore' | 'replace' | 'hide'
+  preventVideoAutoplay: boolean
   quoteTweets: SharedTweetsConfig
   reducedInteractionMode: boolean
   removeSidebarPanelGradients: boolean
@@ -160,6 +162,7 @@ export type UserSettings = {
   tweakQuoteTweetsPage: boolean
   unblurSensitiveContent: boolean
   uninvertFollowButtons: boolean
+  videoPlaybackRate: '1' | '1.5' | '2' | '3'
   // Desktop only
   addUserHoverCardAccountLocation: boolean
   fullWidthContent: boolean

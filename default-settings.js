@@ -72,8 +72,10 @@ export const DEFAULT_SETTINGS = {
   hideViews: true,
   lightModeTheme: 'light',
   mutableQuoteTweets: true,
+  muteVideos: false,
   mutedQuotes: [],
   premiumBlueChecks: 'replace',
+  preventVideoAutoplay: false,
   quoteTweets: 'ignore',
   reducedInteractionMode: false,
   removeSidebarPanelGradients: false,
@@ -96,6 +98,7 @@ export const DEFAULT_SETTINGS = {
   tweakQuoteTweetsPage: true,
   unblurSensitiveContent: false,
   uninvertFollowButtons: true,
+  videoPlaybackRate: '1',
   // Desktop only
   addUserHoverCardAccountLocation: true,
   fullWidthContent: false,

@@ -311,11 +311,11 @@
   "hideTimelineTweetBox": {
     "message": "Nascondi il compositore tweet nella timeline"
   },
-  "hideTweetReplyBox": {
-    "message": "Nascondi la casella di risposta nei tweet"
-  },
   "hideTodaysNews": {
     "message": "Nascondi le Notizie del giorno"
+  },
+  "hideTweetReplyBox": {
+    "message": "Nascondi la casella di risposta nei tweet"
   },
   "hideUnavailableQuoteTweets": {
     "message": "Nascondi i tweet non disponibili e silenziati"
@@ -365,6 +365,9 @@
   },
   "mutableQuoteTweets": {
     "message": "Abilita silenziamento dei tweet di citazione"
+  },
+  "muteVideos": {
+    "message": "Muta i video per impostazione predefinita"
   },
   "mutedTweetsCount": {
     "message": "Tweet silenziati ($COUNT$)",
@@ -479,6 +482,9 @@
   },
   "preventNextVideoAutoplayInfo": {
     "message": "I video verranno riprodotti in loop invece"
+  },
+  "preventVideoAutoplay": {
+    "message": "Impedisci la riproduzione automatica dei video"
   },
   "quoteTweets": {
     "message": "Tweet di citazione"
@@ -610,6 +616,9 @@
   },
   "unmuteButtonText": {
     "message": "Riattiva"
+  },
+  "videoPlaybackRate": {
+    "message": "Velocità di riproduzione predefinita dei video"
   },
   "xFeaturesOptions": {
     "message": "Funzionalità di X"

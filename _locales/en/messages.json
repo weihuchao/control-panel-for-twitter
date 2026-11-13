@@ -314,11 +314,11 @@
   "hideTimelineTweetBox": {
     "message": "Hide Tweet box in timeline"
   },
-  "hideTweetReplyBox": {
-    "message": "Hide reply box in tweets"
-  },
   "hideTodaysNews": {
     "message": "Hide Today's News"
+  },
+  "hideTweetReplyBox": {
+    "message": "Hide reply box in tweets"
   },
   "hideUnavailableQuoteTweets": {
     "message": "Hide unavailable and muted Tweets"
@@ -377,6 +377,9 @@
   },
   "mutableQuoteTweets": {
     "message": "Enable muting of Quote Tweets"
+  },
+  "muteVideos": {
+    "message": "Mute videos by default"
   },
   "mutedTweetsCount": {
     "message": "Muted Tweets ($COUNT$)",
@@ -497,6 +500,9 @@
   },
   "preventNextVideoAutoplayInfo": {
     "message": "Videos will loop instead"
+  },
+  "preventVideoAutoplay": {
+    "message": "Prevent videos from autoplaying"
   },
   "quoteTweets": {
     "message": "Quote Tweets"
@@ -629,6 +635,9 @@
   "unmuteButtonText": {
     "description": "Button used in the options page to unmute a muted Quote Tweet",
     "message": "Unmute"
+  },
+  "videoPlaybackRate": {
+    "message": "Default video playback speed"
   },
   "xFeaturesOptions": {
     "message": "X features"

@@ -311,11 +311,11 @@
   "hideTimelineTweetBox": {
     "message": "隐藏时间线推文框"
   },
-  "hideTweetReplyBox": {
-    "message": "隐藏推文回复框"
-  },
   "hideTodaysNews": {
     "message": "隐藏今日新闻"
+  },
+  "hideTweetReplyBox": {
+    "message": "隐藏推文回复框"
   },
   "hideUnavailableQuoteTweets": {
     "message": "隐藏不可用和已屏蔽的推文"
@@ -380,6 +380,9 @@
   },
   "mutableQuoteTweets": {
     "message": "对特定推文进行隐藏引用"
+  },
+  "muteVideos": {
+    "message": "视频默认禁音"
   },
   "mutedTweetsCount": {
     "message": "已隐藏推文 ($COUNT$)",
@@ -494,6 +497,9 @@
   },
   "preventNextVideoAutoplayInfo": {
     "message": "视频将循环播放"
+  },
+  "preventVideoAutoplay": {
+    "message": "禁止视频自动播放"
   },
   "quoteTweets": {
     "message": "引用推文"
@@ -624,6 +630,9 @@
   },
   "unmuteButtonText": {
     "message": "取消隐藏"
+  },
+  "videoPlaybackRate": {
+    "message": "视频默认倍速"
   },
   "xFeaturesOptions": {
     "message": "X 功能"

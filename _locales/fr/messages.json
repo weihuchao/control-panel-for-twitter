@@ -311,11 +311,11 @@
   "hideTimelineTweetBox": {
     "message": "Masquer la zone de tweet dans le fil"
   },
-  "hideTweetReplyBox": {
-    "message": "Masquer la zone de réponse dans les tweets"
-  },
   "hideTodaysNews": {
     "message": "Masquer les Actualités du jour"
+  },
+  "hideTweetReplyBox": {
+    "message": "Masquer la zone de réponse dans les tweets"
   },
   "hideUnavailableQuoteTweets": {
     "message": "Masquer les tweets indisponibles et masqués"
@@ -365,6 +365,9 @@
   },
   "mutableQuoteTweets": {
     "message": "Activer la mise en sourdine des Tweets de citation"
+  },
+  "muteVideos": {
+    "message": "Couper le son des vidéos par défaut"
   },
   "mutedTweetsCount": {
     "message": "Tweets masqués ($COUNT$)",
@@ -479,6 +482,9 @@
   },
   "preventNextVideoAutoplayInfo": {
     "message": "Les vidéos seront lues en boucle à la place"
+  },
+  "preventVideoAutoplay": {
+    "message": "Empêcher la lecture automatique des vidéos"
   },
   "quoteTweets": {
     "message": "Tweets de citation"
@@ -609,6 +615,9 @@
   },
   "unmuteButtonText": {
     "message": "Restaurer"
+  },
+  "videoPlaybackRate": {
+    "message": "Vitesse de lecture par défaut des vidéos"
   },
   "xFeaturesOptions": {
     "message": "Fonctionnalités X"

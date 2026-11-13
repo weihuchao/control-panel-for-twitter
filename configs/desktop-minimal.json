@@ -18,6 +18,9 @@
     "hideGrok": true,
     "hideNotifications": "hide",
     "hidePremiumUpsells": true,
-    "hideTweetReplyBox": true
+    "hideTweetReplyBox": true,
+    "muteVideos": true,
+    "preventVideoAutoplay": true,
+    "videoPlaybackRate": "2"
   }
 }

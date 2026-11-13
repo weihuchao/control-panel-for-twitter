@@ -311,11 +311,11 @@
   "hideTimelineTweetBox": {
     "message": "타임라인 트윗 상자 숨기기"
   },
-  "hideTweetReplyBox": {
-    "message": "트윗의 답란 숨기기"
-  },
   "hideTodaysNews": {
     "message": "오늘의 뉴스 숨기기"
+  },
+  "hideTweetReplyBox": {
+    "message": "트윗의 답란 숨기기"
   },
   "hideUnavailableQuoteTweets": {
     "message": "볼 수 없거나 뮤트한 트윗 숨기기"
@@ -365,6 +365,9 @@
   },
   "mutableQuoteTweets": {
     "message": "인용 트윗 음소거 활성화"
+  },
+  "muteVideos": {
+    "message": "동영상 기본 음소거"
   },
   "mutedTweetsCount": {
     "message": "음소거된 트윗 ($COUNT$개)",
@@ -479,6 +482,9 @@
   },
   "preventNextVideoAutoplayInfo": {
     "message": "비디오는 반복 재생됩니다"
+  },
+  "preventVideoAutoplay": {
+    "message": "동영상 자동 재생 금지"
   },
   "quoteTweets": {
     "message": "인용 트윗"
@@ -609,6 +615,9 @@
   },
   "unmuteButtonText": {
     "message": "음소거 해제"
+  },
+  "videoPlaybackRate": {
+    "message": "동영상 기본 재생 속도"
   },
   "xFeaturesOptions": {
     "message": "X 기능"

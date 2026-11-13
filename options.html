@@ -133,6 +133,27 @@
             <span id="hideTweetReplyBox">Hide reply box in tweets</span>
           </options-toggle>
         </section>
+        <section class="checkbox">
+          <options-toggle name="preventVideoAutoplay">
+            <span id="preventVideoAutoplay">Prevent videos from autoplaying</span>
+          </options-toggle>
+        </section>
+        <section class="checkbox">
+          <options-toggle name="muteVideos">
+            <span id="muteVideos">Mute videos by default</span>
+          </options-toggle>
+        </section>
+        <section class="select">
+          <div class="option-row">
+            <label id="videoPlaybackRate" for="option-videoPlaybackRate">Default video playback speed</label>
+            <select id="option-videoPlaybackRate" name="videoPlaybackRate">
+              <option value="1">1x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2x</option>
+              <option value="3">3x</option>
+            </select>
+          </div>
+        </section>
         <section class="checkbox rweb">
           <options-toggle name="hideInlinePrompts">
             <span id="hideInlinePrompts">Hide inline prompts in the timeline</span>

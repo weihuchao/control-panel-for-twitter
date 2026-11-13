@@ -311,11 +311,11 @@
   "hideTimelineTweetBox": {
     "message": "タイムラインのツイートボックスを非表示"
   },
-  "hideTweetReplyBox": {
-    "message": "ツイート内の返信欄を非表示"
-  },
   "hideTodaysNews": {
     "message": "「本日のニュース」を非表示"
+  },
+  "hideTweetReplyBox": {
+    "message": "ツイート内の返信欄を非表示"
   },
   "hideUnavailableQuoteTweets": {
     "message": "表示できないツイートやミュートしたツイートを非表示にする"
@@ -365,6 +365,9 @@
   },
   "mutableQuoteTweets": {
     "message": "引用ツイートのミュートを有効にする"
+  },
+  "muteVideos": {
+    "message": "動画をデフォルトでミュートにする"
   },
   "mutedTweetsCount": {
     "message": "ミュートされたツイート（$COUNT$）",
@@ -479,6 +482,9 @@
   },
   "preventNextVideoAutoplayInfo": {
     "message": "動画はループ再生されます"
+  },
+  "preventVideoAutoplay": {
+    "message": "動画の自動再生を無効にする"
   },
   "quoteTweets": {
     "message": "引用ツイート"
@@ -609,6 +615,9 @@
   },
   "unmuteButtonText": {
     "message": "ミュート解除"
+  },
+  "videoPlaybackRate": {
+    "message": "動画のデフォルト再生速度"
   },
   "xFeaturesOptions": {
     "message": "Xの機能"

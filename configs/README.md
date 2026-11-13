@@ -27,5 +27,8 @@
 | 屏蔽时跳过确认对话框 | `fastBlock` |
 | 读推文时也是宽屏 | `fullWidthContent`，上游原本只对时间线页生效，我们在代码里把推文详情页也纳入了 |
 | 隐藏「发布你的回复」 | `hideTweetReplyBox`，上游没有对应开关，我们新增的 |
+| 禁止视频自动播放 | `preventVideoAutoplay`，上游同名的设置其实是「循环播放」且只作用于移动端媒体页，这里是新实现 |
+| 视频默认禁音 | `muteVideos` |
+| 视频默认 2 倍速 | `videoPlaybackRate`，可选 `1`、`1.5`、`2`、`3` |
 
 广告帖（Promoted / Paid partnership）的过滤是上游默认行为，脚本会给这类推文加上 `HiddenAd` 类并无条件隐藏，所以配置里没有对应项。

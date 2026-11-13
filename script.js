@@ -76,8 +76,10 @@ const DEFAULT_SETTINGS = {
   hideViews: true,
   lightModeTheme: 'light',
   mutableQuoteTweets: true,
+  muteVideos: false,
   mutedQuotes: [],
   premiumBlueChecks: 'replace',
+  preventVideoAutoplay: false,
   quoteTweets: 'ignore',
   reducedInteractionMode: false,
   removeSidebarPanelGradients: false,
@@ -100,6 +102,7 @@ const DEFAULT_SETTINGS = {
   tweakQuoteTweetsPage: true,
   unblurSensitiveContent: false,
   uninvertFollowButtons: true,
+  videoPlaybackRate: '1',
   // Desktop only
   addUserHoverCardAccountLocation: true,
   fullWidthContent: false,
@@ -3516,6 +3519,7 @@ function setupConfig({main, onSettingsChanged, onDisabled, onDebugChanged}) {
 
     if (initial) {
       main()
+      configureVideos()
       return
     }
 
@@ -3523,6 +3527,7 @@ function setupConfig({main, onSettingsChanged, onDisabled, onDebugChanged}) {
       log(`${enabled ? 'en' : 'dis'}abling extension functionality`)
       if (enabled) {
         main({processImmediately: true})
+        configureVideos()
       } else {
         onDisabled?.()
         disconnectObservers(modalObservers, 'modal')
@@ -3531,6 +3536,9 @@ function setupConfig({main, onSettingsChanged, onDisabled, onDebugChanged}) {
       }
     } else if (changedSettings.size > 0 || proChanged) {
       onSettingsChanged?.(changedSettings)
+      if ([...changedSettings].some(key => VIDEO_SETTING_KEYS.includes(key))) {
+        configureVideos()
+      }
     }
     // Startup and teardown already apply the current debug state
     if (debugChanged && enabled == wasEnabled) onDebugChanged?.()
@@ -3543,6 +3551,105 @@ function setupConfig({main, onSettingsChanged, onDisabled, onDebugChanged}) {
 /** @param {Partial<import("./types").StoredConfig>} changes */
 function storeConfigChanges(changes) {
   channel.postMessage(changes)
+}
+//#endregion
+
+//#region Video settings
+/** Settings that affect how videos are handled */
+const VIDEO_SETTING_KEYS = ['muteVideos', 'preventVideoAutoplay', 'videoPlaybackRate']
+
+/**
+ * Timestamp of the last interaction with the page, used to tell a video
+ * autoplaying from the user pressing play.
+ */
+let lastUserInteraction = 0
+
+/** Whether the page interaction listeners have been set up */
+let userInteractionWatched = false
+
+/**
+ * Apply the video settings to a video element.
+ * @param {HTMLVideoElement} $video
+ */
+function processVideo($video) {
+  if (settings.preventVideoAutoplay) {
+    $video.removeAttribute('autoplay')
+    if (!$video.paused) $video.pause()
+  }
+  if (settings.muteVideos && !$video.muted) {
+    $video.muted = true
+  }
+  if (settings.videoPlaybackRate != '1') {
+    let rate = Number(settings.videoPlaybackRate)
+    if ($video.playbackRate != rate) {
+      $video.playbackRate = rate
+    }
+  }
+}
+
+/**
+ * Watch a video element so that autoplaying videos can be stopped.
+ * @param {HTMLVideoElement} $video
+ */
+function watchVideo($video) {
+  if ($video.dataset.cpftWatched) return
+  $video.dataset.cpftWatched = 'true'
+  $video.addEventListener('play', () => {
+    // A play event shortly after an interaction means the user asked for it
+    if (settings.preventVideoAutoplay && Date.now() - lastUserInteraction > 1000) {
+      $video.pause()
+    }
+  })
+  processVideo($video)
+}
+
+/**
+ * Watch for videos being added to the page and apply the video settings to them.
+ */
+function observeVideos() {
+  observeElement(document.documentElement, (mutations) => {
+    for (let mutation of mutations) {
+      for (let $node of mutation.addedNodes) {
+        if (!($node instanceof HTMLElement)) continue
+        if ($node instanceof HTMLVideoElement) {
+          watchVideo($node)
+        }
+        else {
+          for (let $video of $node.querySelectorAll('video')) {
+            watchVideo($video)
+          }
+        }
+      }
+    }
+  }, {
+    name: 'videos',
+    observers: globalObservers,
+  }, {childList: true, subtree: true})
+
+  for (let $video of document.querySelectorAll('video')) {
+    watchVideo($video)
+  }
+}
+
+/**
+ * Apply the video settings to the videos on the page and watch for new ones.
+ */
+function configureVideos() {
+  if (!enabled) return
+
+  if (!userInteractionWatched) {
+    userInteractionWatched = true
+    for (let eventName of ['pointerdown', 'keydown']) {
+      document.addEventListener(eventName, () => {
+        lastUserInteraction = Date.now()
+      }, {capture: true, passive: true})
+    }
+  }
+
+  for (let $video of document.querySelectorAll('video')) {
+    processVideo($video)
+  }
+  observeVideos()
 }
 //#endregion
 

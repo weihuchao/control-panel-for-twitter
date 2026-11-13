@@ -95,8 +95,10 @@ export const currentSettingsSchema = {
   hideViews: boolean(),
   lightModeTheme: oneOf(['light', 'catppuccinLatte', 'solarizedLight', 'gruvboxLight']),
   mutableQuoteTweets: boolean(),
+  muteVideos: boolean(),
   mutedQuotes: arrayOf(quotedTweet, { maxLength: 10000 }),
   premiumBlueChecks: oneOf(['ignore', 'replace', 'hide']),
+  preventVideoAutoplay: boolean(),
   quoteTweets: oneOf(['separate', 'hide', 'ignore']),
   reducedInteractionMode: boolean(),
   removeSidebarPanelGradients: boolean(),
@@ -119,6 +121,7 @@ export const currentSettingsSchema = {
   tweakQuoteTweetsPage: boolean(),
   unblurSensitiveContent: boolean(),
   uninvertFollowButtons: boolean(),
+  videoPlaybackRate: oneOf(['1', '1.5', '2', '3']),
   // Desktop only
   addUserHoverCardAccountLocation: boolean(),
   fullWidthContent: boolean(),
