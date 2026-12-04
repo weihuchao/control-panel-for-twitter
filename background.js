@@ -1,7 +1,6 @@
 import { crossesVersionThreshold, isObject } from './ext-shared.js'
 import { runSettingsMigrations, scheduleSettingsMigrations } from './migrations.js'
-import { get, SERVER_ORIGIN, set } from './settings.js'
-import { initSettingsSync, startSync } from './settings-background.js'
+import { get, set } from './settings.js'
 
 //#region Constants
 const DISABLED_ICONS = {
@@ -23,7 +22,6 @@ const ENABLED_ICONS = {
 }
 
 const IS_SAFARI = location.protocol.startsWith('safari-web-extension:')
-const IS_PRO = Number(chrome.runtime.getManifest().version.split('.')[0]) >= 5
 //#endregion
 
 //#region Functions
@@ -61,13 +59,11 @@ function main(details) {
     const { settings, pendingStorageMigration } = await get(['settings', 'pendingStorageMigration'])
     // Don't start until storage is initialised and pending migrations have completed
     if (!isObject(settings) || pendingStorageMigration) return
-    if (IS_PRO) await startSync()
   })
   startupTask = task.catch(() => {})
   return task
 }
 
-if (IS_PRO) initSettingsSync({ apiBase: SERVER_ORIGIN })
 const startup = main().catch((error) => {
   console.error('[background]', error)
 })

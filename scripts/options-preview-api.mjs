@@ -1,5 +1,5 @@
 /**
- * Install only the extension APIs used by the options/trace pages.
+ * Install only the extension APIs used by the options pages.
  * This function is serialized by the server and runs before the real page modules.
  * @param {any} window
  * @param {any} config
@@ -106,7 +106,6 @@ export function installOptionsPreviewApi(window, config) {
       getURL,
       openOptionsPage: () => openTab({ url: getURL('options.html') }, undefined),
       sendMessage(message, callback) {
-        if (message.type == 'GET_DEBUG_TRACE') return complete(callback, [])
         window.console.info('[options preview] Background action:', message)
         return complete(callback, undefined)
       },

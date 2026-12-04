@@ -13,8 +13,7 @@
     "96": "icons/icon96.png",
     "128": "icons/icon128.png"
   },
-  "permissions": ["alarms", "storage"],
-  "host_permissions": ["https://pro.soitis.dev/*"],
+  "permissions": ["storage"],
   "background": {
     "service_worker": "background.js",
     "type": "module"
@@ -30,16 +29,11 @@
       "matches": ["https://twitter.com/*", "https://x.com/*"],
       "js": ["script.js"],
       "run_at": "document_start"
-    },
-    {
-      "matches": ["https://pro.soitis.dev/*"],
-      "js": ["content-pro.js"],
-      "run_at": "document_start"
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": ["extensions-pro-bridge.js", "settings.js"],
+      "resources": ["settings.js"],
       "matches": ["https://pro.soitis.dev/*", "https://twitter.com/*", "https://x.com/*"]
     }
   ],

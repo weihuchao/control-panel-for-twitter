@@ -1,6 +1,6 @@
 # Control Panel for Twitter 定制需求
 
-面向自用的 Control Panel for Twitter 定制需求，按版本记录。已实现的部分对应分支 `seamless`，当前构建版本 `v0.6.1`。
+面向自用的 Control Panel for Twitter 定制需求，按版本记录。已实现的部分对应分支 `seamless`，当前构建版本 `v0.7.0`。
 
 ## 版本号约定
 
@@ -65,3 +65,15 @@ Chrome 要求 manifest 的 `version` 只能是 1 到 4 段纯整数，装不下�
 
 关注和「不喜欢此帖子」由 X 原生提供，不做定制。
 
+## v0.7 移除遥测
+
+检测当前项目是否有遥测功能，移除遥测相关的没有必要的功能。
+
+检测结论：项目没有使用统计、行为上报等遥测功能。唯一的对外后台通道是 Pro 设置同步（定时向作者服务器 `pro.soitis.dev` 拉取和推送设置、刷新账户信息），自用版用不到，整体移除：
+
+- 移除 Pro 设置同步后台与账户体系：`settings-background.js`、`settings.js` 的同步逻辑、`background.js` 的 Pro 分支。
+- 移除同步调试 trace：`trace-background.js`、`trace.html/js/css`。
+- 移除 Pro 账户链接桥：`content-pro.js`、`extensions-pro-bridge.js`。
+- 设置页移除 Pro 标签页（账户登录、设置同步开关、自定义主题色、任意屏蔽词）和开发者区的同步 trace 入口。
+- 清理 v5 manifest 模板与打包配置中对已删文件的引用。
+- 移除后不再有任何指向作者服务器的后台请求。安装时打开的欢迎页不上报数据，予以保留。

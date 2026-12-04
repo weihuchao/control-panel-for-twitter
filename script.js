@@ -3499,10 +3499,6 @@ function setupConfig({main, onSettingsChanged, onDisabled, onDebugChanged}) {
       debugLogTimelineStats = config.debugLogTimelineStats
       log(`${debugLogTimelineStats ? 'en' : 'dis'}abled logging of timeline stats`)
     }
-    if (Object.hasOwn(config, 'subscription')) {
-      pro = config.subscription?.active === true
-    }
-
     /** @type {Set<import("./types").UserSettingsKey>} */
     let changedSettings = new Set()
     if (initial) {

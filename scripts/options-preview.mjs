@@ -15,8 +15,6 @@ const assets = new Set([
   'ext-shared.js',
   'schemas.js',
   'settings.js',
-  'trace.js',
-  'trace.css',
 ])
 const styles = ['automatic', 'firefox', 'chrome', 'edge', 'mac', 'ios']
 
@@ -109,11 +107,10 @@ export function createOptionsPreviewServer({ root = defaultRoot } = {}) {
         const config = await configuration(url.searchParams, request.headers['accept-language'])
         content = `(${installOptionsPreviewApi.toString()})(window, ${JSON.stringify(config)});\n`
         type = 'text/javascript; charset=utf-8'
-      } else if (['', 'options.html', 'browser_action.html', 'trace.html'].includes(route)) {
+      } else if (['', 'options.html', 'browser_action.html'].includes(route)) {
         // Validate query parameters before returning the page as well as the shim
         await configuration(url.searchParams, request.headers['accept-language'])
-        const source = route == 'trace.html' ? 'trace.html' : 'options.html'
-        content = await readFile(path.join(root, source), 'utf8')
+        content = await readFile(path.join(root, 'options.html'), 'utf8')
         if (route == 'browser_action.html')
           content = content.replace('<body>', '<body class="browserAction">')
         const shim = `/__preview/api.js${url.search}`

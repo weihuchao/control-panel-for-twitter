@@ -1,7 +1,6 @@
 import { DEFAULT_SETTINGS } from './default-settings.js'
 import { crossesVersionThreshold, isObject, isVersionLessThan } from './ext-shared.js'
 import { get, remove, set } from './settings.js'
-import { trace } from './trace-background.js'
 
 /**
  * Migrates user settings to a single `settings` object and renames layout state.
@@ -132,20 +131,13 @@ export async function runSettingsMigrations(current, migrations = SETTINGS_MIGRA
   for (let i = start; i < migrations.length; i++) {
     const [version, migration] = migrations[i]
     if (isVersionLessThan(current, version)) return false
-    await trace('migration.started', { version })
-    try {
-      await migration()
-      const next = migrations[i + 1]?.[0]
-      if (next && !isVersionLessThan(current, next)) {
-        await set({ pendingStorageMigration: next })
-      } else {
-        await remove('pendingStorageMigration')
-      }
-    } catch (error) {
-      await trace('migration.failed', { error: error?.message ?? String(error), version })
-      throw error
+    await migration()
+    const next = migrations[i + 1]?.[0]
+    if (next && !isVersionLessThan(current, next)) {
+      await set({ pendingStorageMigration: next })
+    } else {
+      await remove('pendingStorageMigration')
     }
-    await trace('migration.completed', { version })
     if (!migrations[i + 1] || isVersionLessThan(current, migrations[i + 1][0])) return true
   }
   return false
